@@ -1,0 +1,20 @@
+[package]
+name = "situpright-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Resident background binary and thread orchestrator for SitUpright"
+
+[[bin]]
+name = "situpright"
+path = "src/main.rs"
+
+[dependencies]
+situpright-core = { workspace = true }
+situpright-capture = { workspace = true }
+situpright-vision = { workspace = true }
+situpright-platform = { workspace = true }
+situpright-ui = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }

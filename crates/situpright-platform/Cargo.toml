@@ -1,0 +1,44 @@
+[package]
+name = "situpright-platform"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "OS integration layer for SitUpright (tray, overlay pill, on-demand audio, power/lock, single-instance, IPC)"
+
+[features]
+default = ["audio-rodio"]
+audio-rodio = ["dep:rodio"]
+
+[dependencies]
+situpright-core = { path = "../situpright-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tiny-skia = "0.11"
+rodio = { version = "0.19", optional = true, default-features = false, features = ["vorbis"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", default-features = false, features = ["blocking"] }
+notify-rust = "4"
+libc = "0.2"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+x11rb = { version = "0.13", features = ["xfixes"] }
+zbus = { version = "5", default-features = false, features = ["blocking-api"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

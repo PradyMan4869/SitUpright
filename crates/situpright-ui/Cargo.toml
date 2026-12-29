@@ -1,0 +1,18 @@
+[package]
+name = "situpright-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Ephemeral settings and calibration UI subprocess for SitUpright"
+
+[features]
+default = []
+# Enable when eframe/egui are vendored or crates.io is reachable:
+# egui-ui = ["dep:eframe"]
+
+[dependencies]
+situpright-core = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }

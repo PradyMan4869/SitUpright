@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/situpright-core",
+    "crates/situpright-capture",
+    "crates/situpright-vision",
+    "crates/situpright-platform",
+    "crates/situpright-ui",
+    "crates/situpright-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.78"
+
+[workspace.dependencies]
+# Core pure-Rust shared deps
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tracing = "0.1"
+thiserror = "2"
+directories = "5"
+
+# Workspace crates
+situpright-core = { path = "crates/situpright-core" }
+situpright-capture = { path = "crates/situpright-capture" }
+situpright-vision = { path = "crates/situpright-vision" }
+situpright-platform = { path = "crates/situpright-platform" }
+situpright-ui = { path = "crates/situpright-ui" }
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+codegen-units = 1
+opt-level = 3

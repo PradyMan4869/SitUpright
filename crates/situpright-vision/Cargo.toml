@@ -1,0 +1,20 @@
+[package]
+name = "situpright-vision"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Enables real ONNX Runtime (`ort`) CPU-default inference when local binaries are available.
+# Kept opt-in so offline builds succeed cleanly without downloading large runtimes.
+onnx = []
+# Optional Windows DirectML GPU execution provider with automatic CPU fallback.
+gpu-directml = ["onnx"]
+
+[dependencies]
+situpright-capture.workspace = true
+situpright-core.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

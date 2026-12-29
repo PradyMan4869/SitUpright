@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+*.pdb
+*.tmp
+*.lock.pid
+config.toml
+config.toml.tmp
+.DS_Store
+Thumbs.db
